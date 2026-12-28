@@ -6,14 +6,14 @@ runs-on: macos-latest
 steps:
 - name: Download Lua 5.4.7
 run: |
-curl -L -R -O lua.org
+curl -L -R -O https://lua.org
 tar zxf lua-5.4.7.tar.gz
 rm lua-5.4.7/src/lua.c lua-5.4.7/src/luac.c
 - name: Generate Overlay.mm
 run: |
 cat << 'EOF' > Overlay.mm
 #import <UIKit/UIKit.h>
-#include 
+#include <string>
 extern "C" {
 #include "lua.h"
 #include "lualib.h"
@@ -369,7 +369,7 @@ if (w.isKeyWindow) return w;
 }
 return nil;
 }
-attribute((constructor))
+__attribute__((constructor))
 static void InitializeAltexex() {
 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
 UIWindow *w = GetActiveWindow();
