@@ -8,6 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: |
+          base64 -d code.b64 > Overlay.mm
           curl -L -O https://lua.org
           tar zxf lua-5.4.7.tar.gz
           rm lua-5.4.7/src/lua.c lua-5.4.7/src/luac.c
